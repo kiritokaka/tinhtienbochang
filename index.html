@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>Tính tiền bốc hàng</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  
+    <header class="header">
+        <div class="header-inner">
+
+            <div class="brand">
+                <div class="brand-icon">HT</div>
+
+                <div>
+                    <h1>Hưng Tuấn<span> - V1.0 </span></h1>
+                    <p>Tính tiền bốc hàng</p>
+                </div>
+            </div>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                Hoạt động
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+      
+        <section class="intro">
+            <div class="eyebrow"> ------------------------------------------------------ </div>
+
+            <h2>Tính tiền bốc hàng</h2>
+
+            <p>
+                Phân chia tiền công
+                nhanh chóng và chính xác.
+            </p>
+        </section>
+
+        
+        <section class="overview">
+
+            <div class="stat-card total-card">
+                <div class="stat-header">
+                    <span>TỔNG TIỀN CÔNG</span>
+                    <span class="stat-icon">₫</span>
+                </div>
+
+                <h2 id="totalMoney">0 ₫</h2>
+
+                <div class="total-info">
+                    <span id="totalWeight">0 tấn</span>
+                    <span>•</span>
+                    <span id="totalWorkers">0 nhân công</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>TIỀN BỐC LÊN</span>
+                    <span class="stat-icon blue">↗</span>
+                </div>
+
+                <h2 id="loadingMoney">0 ₫</h2>
+
+                <p id="loadingAverage">0 ₫ / người</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>TIỀN BỐC XUỐNG</span>
+                    <span class="stat-icon green">↘</span>
+                </div>
+
+                <h2 id="unloadingMoney">0 ₫</h2>
+
+                <p id="unloadingAverage">0 ₫ / người</p>
+            </div>
+
+        </section>
+
+        <div class="dashboard">
+
+           
+            <div class="left-column">
+
+                
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <div class="section-number">01</div>
+
+                        <div>
+                            <h3>Thông tin chuyến hàng</h3>
+                            <p>Thiết lập khối lượng và chế độ</p>
+                        </div>
+                    </div>
+
+                    <div class="field-label">
+                        Chế độ bốc hàng
+                    </div>
+
+                    <div class="mode-selector">
+
+                        <button
+                            type="button"
+                            class="mode-button active"
+                            data-mode="normal"
+                            aria-pressed="true"
+                        >
+                            <span class="mode-icon">▣</span>
+                            <strong>Bình thường</strong>
+                            <small>Bốc hàng tiêu chuẩn</small>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="mode-button"
+                            data-mode="transfer"
+                            aria-pressed="false"
+                        >
+                            <span class="mode-icon">⇄</span>
+                            <strong>Sang xe</strong>
+                            <small>Có hàng từ xe công</small>
+                        </button>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="weight">
+                            Tổng khối lượng hàng
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="number"
+                                id="weight"
+                                min="0"
+                                step="1"
+                                inputmode="numeric"
+                                placeholder="Ví dụ: 5000"
+                            >
+
+                            <span class="input-unit">KG</span>
+
+                        </div>
+
+                        <p class="input-hint" id="weightHint">
+                            Tương đương 0 tấn
+                        </p>
+
+                    </div>
+
+                    
+                    <div id="transferGroup" class="hidden">
+
+                        <div class="form-group">
+
+                            <label for="transferWeight">
+                                Khối lượng hàng sang xe
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input
+                                    type="number"
+                                    id="transferWeight"
+                                    min="0"
+                                    step="1"
+                                    inputmode="numeric"
+                                    placeholder="Ví dụ: 1000"
+                                >
+
+                                <span class="input-unit">KG</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="remaining-box">
+                            <span>Khối lượng bốc thường</span>
+                            <strong id="remainingWeight">0 kg</strong>
+                        </div>
+
+                    </div>
+
+                    
+                    <div class="price-list">
+
+                        <div class="price-title">
+                            ĐƠN GIÁ HIỆN TẠI
+                        </div>
+
+                        <div class="price-row">
+                            <span>Bốc lên bình thường</span>
+                            <strong>25.000 ₫/tấn</strong>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Bốc xuống</span>
+                            <strong>40.000 ₫/tấn</strong>
+                        </div>
+
+                        <div class="price-row" id="transferPrice">
+                            <span>Bốc lên sang xe</span>
+                            <strong>15.000 ₫/tấn</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                
+                <section class="panel">
+
+                    <div class="panel-heading">
+
+                        <div class="section-number">02</div>
+
+                        <div>
+                            <h3>Danh sách nhân công</h3>
+                            <p>Nhập tên người tham gia bốc hàng</p>
+                        </div>
+
+                    </div>
+
+                    <div class="worker-grid">
+
+                       
+                        <div class="worker-group">
+
+                            <div class="worker-title">
+                                <span class="direction blue">↗</span>
+                                <h4>Bốc lên</h4>
+                            </div>
+
+                            <label for="loadingCount">
+                                Số người
+                            </label>
+
+                            <div class="counter">
+
+                                <button
+                                    type="button"
+                                    data-target="loadingCount"
+                                    data-step="-1"
+                                    aria-label="Giảm người bốc lên"
+                                >−</button>
+
+                                <input
+                                    type="number"
+                                    id="loadingCount"
+                                    min="0"
+                                    max="100"
+                                    value="2"
+                                    aria-label="Số người bốc lên"
+                                >
+
+                                <button
+                                    type="button"
+                                    data-target="loadingCount"
+                                    data-step="1"
+                                    aria-label="Tăng người bốc lên"
+                                >+</button>
+
+                            </div>
+
+                            <div
+                                class="name-list"
+                                id="loadingNames"
+                            ></div>
+
+                        </div>
+
+                        
+                        <div class="worker-group">
+
+                            <div class="worker-title">
+                                <span class="direction green">↘</span>
+                                <h4>Bốc xuống</h4>
+                            </div>
+
+                            <label for="unloadingCount">
+                                Số người
+                            </label>
+
+                            <div class="counter">
+
+                                <button
+                                    type="button"
+                                    data-target="unloadingCount"
+                                    data-step="-1"
+                                    aria-label="Giảm người bốc xuống"
+                                >−</button>
+
+                                <input
+                                    type="number"
+                                    id="unloadingCount"
+                                    min="0"
+                                    max="100"
+                                    value="3"
+                                    aria-label="Số người bốc xuống"
+                                >
+
+                                <button
+                                    type="button"
+                                    data-target="unloadingCount"
+                                    data-step="1"
+                                    aria-label="Tăng người bốc xuống"
+                                >+</button>
+
+                            </div>
+
+                            <div
+                                class="name-list"
+                                id="unloadingNames"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="errorMessage"
+                        class="error-message hidden"
+                        role="alert"
+                    ></div>
+
+                    <button
+                        type="button"
+                        id="calculateButton"
+                        class="primary-button"
+                    >
+                        Tính tiền công
+                        <span>→</span>
+                    </button>
+
+                </section>
+
+            </div>
+
+           
+            <div class="right-column">
+
+                <section class="panel result-panel">
+
+                    <div class="panel-heading">
+
+                        <div class="section-number">03</div>
+
+                        <div>
+                            <h3>Chi tiết thanh toán</h3>
+                            <p>Kết quả phân chia tiền công</p>
+                        </div>
+
+                    </div>
+
+                    <div class="result-heading">
+                        <span>NHÂN CÔNG</span>
+                        <span>TIỀN THỰC NHẬN</span>
+                    </div>
+
+                    <div
+                        id="resultList"
+                        class="result-list"
+                        aria-live="polite"
+                    ></div>
+
+                    <div class="payment-total">
+                        <span>Tổng thanh toán</span>
+                        <strong id="paymentTotal">0 ₫</strong>
+                    </div>
+
+                    
+                    <div class="calculation-details">
+
+                        <h4>Chi tiết cách tính</h4>
+
+                        <div id="calculationText">
+                            Nhập thông tin để xem cách tính.
+                        </div>
+
+                    </div>
+
+                    <div class="action-buttons">
+
+                        <button
+                            type="button"
+                            id="copyButton"
+                            class="primary-button"
+                            disabled
+                        >
+                            Sao chép bảng tiền
+                        </button>
+
+                        <button
+                            type="button"
+                            id="resetButton"
+                            class="secondary-button"
+                        >
+                            ↻ Tạo chuyến hàng mới
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            <strong> VNEXUS </strong>
+            <p>Tính tiền bốc hàng: nhanh + chuẩn </p>
+            <small>VERSION 1.0 — Hoạt động ngoại tuyến</small>
+        </footer>
+
+    </main>
+
+    
+    <div id="toast" class="toast" role="status">
+        <span class="toast-icon">✓</span>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
